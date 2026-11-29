@@ -29,9 +29,9 @@ public class SecurityConfig {
             CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
             csrfHandler.setCsrfRequestAttributeName(null); 
 
-            http.csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
-                .csrfTokenRequestHandler(csrfHandler)
+            http.csrf(csrf -> csrf.disable()
+                // .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                // .csrfTokenRequestHandler(csrfHandler)
             )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/login", "/registration", "/error").permitAll()
