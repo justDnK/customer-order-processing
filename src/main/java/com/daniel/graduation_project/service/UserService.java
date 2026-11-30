@@ -8,6 +8,8 @@ import com.daniel.graduation_project.model.user_models.User;
 import com.daniel.graduation_project.model.user_models.UserDto;
 import com.daniel.graduation_project.repository.user_repository.UserRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service 
 public class UserService {
 
@@ -19,17 +21,24 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional 
     public void saveUser(UserDto userDto) {
-        User user = new User(
-            userDto.name(),
-            userDto.password(),
-            userDto.email(),
-            USER_ROLE.ROLE_USER
-        );
 
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        if(userRepository.existsByEmail(userDto.email())) {
+            throw new IllegalArgumentException("error: This email is already in use");
+        } else {
+            
+            User user = new User(
+                userDto.name(),
+                userDto.password(),
+                userDto.email(),
+                USER_ROLE.ROLE_USER
+            );
 
-        userRepository.save(user);
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+            userRepository.save(user);
+        }
     }
     
 }

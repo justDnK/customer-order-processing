@@ -3,6 +3,8 @@ package com.daniel.graduation_project.model.user_models;
 import jakarta.annotation.Generated;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -26,6 +28,7 @@ public class User {
     @Column(name = "password", nullable = false, length = 300)
     private String password;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
     private USER_ROLE role;
 
@@ -65,6 +68,7 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
+
 
     public USER_ROLE getUserRole() {
         return role;
