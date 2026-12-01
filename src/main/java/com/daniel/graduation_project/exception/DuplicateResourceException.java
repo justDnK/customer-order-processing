@@ -1,4 +1,4 @@
-package com.daniel.graduation_project.model.exception_models;
+package com.daniel.graduation_project.exception;
 
 public class DuplicateResourceException extends RuntimeException {
     public DuplicateResourceException(String message) {

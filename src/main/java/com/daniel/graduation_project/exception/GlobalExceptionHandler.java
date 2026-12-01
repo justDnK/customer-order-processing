@@ -10,7 +10,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import com.daniel.graduation_project.model.exception_models.DuplicateResourceException;
 import com.daniel.graduation_project.model.exception_models.ErrorResponseDto;
 
 import jakarta.persistence.EntityNotFoundException;

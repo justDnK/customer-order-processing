@@ -1,9 +1,12 @@
 package com.daniel.graduation_project.controller;
 
+import java.util.List;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -27,6 +30,20 @@ public class UserController {
         @RequestBody @Valid UserDto userDto
     ) {
         userService.saveUser(userDto);
+    }
+
+    // MANAGER requests 
+    @GetMapping("/manager/show/users")
+    public List<User> showAllUsers() {
+        return userService.showAllUsers();
+    }
+
+    // ADMIN requests
+    @PutMapping("/admin/make/manager/{id}")
+    public void createNewManager(
+        @PathVariable Long id
+    ) {
+        userService.makeNewManager(id);
     }
 
 }

@@ -1,5 +1,7 @@
 package com.daniel.graduation_project.service;
 
+import java.util.List;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +32,8 @@ public class UserService {
             
             User user = new User(
                 userDto.name(),
-                userDto.password(),
                 userDto.email(),
+                userDto.password(),
                 USER_ROLE.ROLE_USER
             );
 
@@ -40,5 +42,32 @@ public class UserService {
             userRepository.save(user);
         }
     }
+
+    // MANAGER functions
+
+    public List<User> showAllUsers() {
+        List<User> users = userRepository.findAll();
+
+        return users;
+    }
+
+    
+
+
+    // ADMIN functions 
+
+    public void makeNewManager(Long id) {
+        if(!userRepository.existsById(id)) {
+            throw new IllegalArgumentException("error: Id does not exist !");
+        }
+
+        User userToManager = userRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("error"));
+
+        userToManager.setUserRole(USER_ROLE.ROLE_MANAGER);
+        userRepository.save(userToManager);
+    }
+
+
     
 }
