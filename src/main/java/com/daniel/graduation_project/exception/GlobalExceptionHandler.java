@@ -10,6 +10,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import com.daniel.graduation_project.exception.exceptions.DuplicateResourceException;
+import com.daniel.graduation_project.exception.exceptions.InvalidTokenException;
 import com.daniel.graduation_project.model.exception_models.ErrorResponseDto;
 
 import jakarta.persistence.EntityNotFoundException;
@@ -88,6 +90,23 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
             .status(HttpStatus.CONFLICT)
+            .body(errorMessage);
+    }
+
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<ErrorResponseDto> handleInvalidTokenException(
+        Exception e
+    ) {
+        log.error("Handle DuplicateResourceException");
+
+        var errorMessage = new ErrorResponseDto(
+            "error verification.",
+            e.getMessage(),
+            LocalDateTime.now()
+        );
+
+        return ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
             .body(errorMessage);
     }
 }

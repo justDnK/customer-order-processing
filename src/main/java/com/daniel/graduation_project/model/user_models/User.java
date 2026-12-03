@@ -32,13 +32,17 @@ public class User {
     @Column(name = "role", nullable = false)
     private USER_ROLE role;
 
+    @Column(name = "email_verified", nullable = false, columnDefinition = "boolean default false")
+    private boolean emailVerified = false;
+
     public User() {}
 
-    public User(String name, String email, String password, USER_ROLE role) {
+    public User(String name, String email, String password, USER_ROLE role, boolean emailVerified) {
         this.name = name;
         this.email = email;
         this.password = password;
         this.role = role;
+        this.emailVerified = emailVerified;
     }
     
     public Long getId() {
@@ -75,6 +79,15 @@ public class User {
     }
     public void setUserRole(USER_ROLE role) {
         this.role = role;
+    }
+
+
+
+    public boolean getEmailVerified() {
+        return emailVerified;
+    }
+    public void setEmailVerified(boolean emailVerified) {
+        this.emailVerified = emailVerified;
     }
     
 }

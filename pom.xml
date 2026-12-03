@@ -66,6 +66,12 @@
 			<artifactId>postgresql</artifactId>
 			<scope>compile</scope>
 		</dependency>
+
+		<!-- mailpit -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
 	</dependencies>
 
 	<build>

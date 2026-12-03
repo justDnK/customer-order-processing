@@ -35,7 +35,8 @@ public class UserService {
                 userDto.name(),
                 userDto.email(),
                 userDto.password(),
-                USER_ROLE.ROLE_USER
+                USER_ROLE.ROLE_USER,
+                false
             );
 
             user.setPassword(passwordEncoder.encode(user.getPassword()));
