@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import com.daniel.graduation_project.model.user_models.USER_ROLE;
 import com.daniel.graduation_project.model.user_models.User;
 import com.daniel.graduation_project.model.user_models.UserDto;
+import com.daniel.graduation_project.model.user_models.UserDtoInfo;
 import com.daniel.graduation_project.repository.user_repository.UserRepository;
 
 import jakarta.transaction.Transactional;
@@ -45,8 +46,17 @@ public class UserService {
 
     // MANAGER functions
 
-    public List<User> showAllUsers() {
-        List<User> users = userRepository.findAll();
+    public List<UserDtoInfo> showAllUsers() {
+        List<User> users_db = userRepository.findAll();
+
+        List<UserDtoInfo> users = users_db.stream()
+            .map(user -> new UserDtoInfo(
+                user.getId(), 
+                user.getName(), 
+                user.getEmail(), 
+                user.getUserRole()
+            ))
+            .toList();
 
         return users;
     }

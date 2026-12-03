@@ -8,7 +8,7 @@ import com.daniel.graduation_project.model.user_models.USER_ROLE;
 import com.daniel.graduation_project.model.user_models.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
-    Optional<User> findByName(String name);
+    Optional<User> findByEmail(String email);
 
     boolean existsByEmail(String email);
 
