@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import com.daniel.graduation_project.exception.exceptions.InvalidTokenException;
 import com.daniel.graduation_project.model.token_models.EmailVerificationToken;
 import com.daniel.graduation_project.model.user_models.User;
+import com.daniel.graduation_project.repository.customerCard_repository.CustomerCardRepository;
 import com.daniel.graduation_project.repository.token_repository.EmailVerificationTokenRepository;
 
 import jakarta.transaction.Transactional;
@@ -24,10 +25,19 @@ public class EmailVerificationService {
     private final EmailVerificationTokenRepository tokenRepository;
     private final MailService mailService;
 
-    public EmailVerificationService(EmailVerificationTokenRepository tokenRepository,
-                                    MailService mailService) {
+    public final CustomerCardService customerCardService;
+    public final CustomerCardRepository customerCardRepository;
+
+    public EmailVerificationService(
+        EmailVerificationTokenRepository tokenRepository,
+        MailService mailService,
+        CustomerCardService customerCardService,
+        CustomerCardRepository customerCardRepository
+    ) {
         this.tokenRepository = tokenRepository;
         this.mailService = mailService;
+        this.customerCardService = customerCardService;
+        this.customerCardRepository = customerCardRepository;
     }
 
     @Transactional
@@ -60,7 +70,18 @@ public class EmailVerificationService {
 
         token.setUsedAt(Instant.now());
         token.getUser().setEmailVerified(true);
-        // TODO позже: привязать существующую карточку клиента или создать новую
+        
+        User user = token.getUser();
+        if(customerCardRepository.existsByEmailIgnoreCaseAndUserIsNull(user.getEmail())) {
+
+            // connect
+            customerCardService.connectUserAndCustomerCard(user);
+        } else {
+            
+            // create new
+            customerCardService.createCustomerCard(user);
+
+        }
     }
 
     private String hash(String raw) {
